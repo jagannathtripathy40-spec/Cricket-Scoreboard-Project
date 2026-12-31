@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cricket Score, Batsman & Bowler Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🏏 Live Cricket Scoreboard</h1>
+
+    <!-- Main Scoreboard -->
+    <div class="scoreboard">
+      <div class="score-main">
+        <span id="runs">0</span> / <span id="wickets">0</span>
+      </div>
+      <div class="overs-main">
+        Overs: <span id="overs">0.0</span>
+      </div>
+    </div>
+
+    <!-- Player Selection Section -->
+    <div class="players-section">
+      <!-- Batsman -->
+      <div class="player-box">
+        <label>Batsman:</label>
+        <div class="input-group">
+          <input type="text" id="batsman-name" placeholder="Enter batsman name...">
+          <button onclick="setBatsman()">Set</button>
+        </div>
+        <p>On Strike: <strong id="current-batsman">None</strong></p>
+      </div>
+
+      <!-- Bowler -->
+      <div class="player-box">
+        <label>Bowler:</label>
+        <div class="input-group">
+          <input type="text" id="bowler-name" placeholder="Enter bowler name...">
+          <button onclick="setBowler()">Set</button>
+        </div>
+        <p>Bowling: <strong id="current-bowler">None</strong></p>
+      </div>
+    </div>
+
+    <!-- Ball Controls -->
+    <div class="controls">
+      <h3>Ball Result</h3>
+      <div class="btn-grid">
+        <button onclick="addBall(0)">0</button>
+        <button onclick="addBall(1)">1</button>
+        <button onclick="addBall(2)">2</button>
+        <button onclick="addBall(3)">3</button>
+        <button class="four" onclick="addBall(4)">4</button>
+        <button class="six" onclick="addBall(6)">6</button>
+        <button class="extra" onclick="addExtra('WD')">Wide (+1)</button>
+        <button class="extra" onclick="addExtra('NB')">No Ball (+1)</button>
+        <button class="wicket" onclick="addWicket()">Wicket</button>
+      </div>
+      <button class="reset-btn" onclick="resetMatch()">Reset Match</button>
+    </div>
+
+    <!-- Batsmen Stats Table -->
+    <div class="stats-section">
+      <h3>Batsmen Scorecard</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Batsman</th>
+            <th>Runs</th>
+            <th>Balls</th>
+            <th>4s</th>
+            <th>6s</th>
+          </tr>
+        </thead>
+        <tbody id="batsman-table-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Bowlers Stats Table -->
+    <div class="stats-section">
+      <h3>Bowlers Summary</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Bowler</th>
+            <th>Overs</th>
+            <th>Runs</th>
+            <th>Wickets</th>
+          </tr>
+        </thead>
+        <tbody id="bowler-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
